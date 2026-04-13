@@ -1,0 +1,9 @@
+src/
+test/
+example/
+dist-example/
+coverage/
+*.tsbuildinfo
+tsconfig.json
+jest.config.mjs
+.gitignore

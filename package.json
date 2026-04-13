@@ -1,0 +1,81 @@
+{
+  "name": "nestprobe",
+  "version": "0.1.0",
+  "description": "Interactive explorer and testing UI for NestJS microservices — like Swagger, but for TCP and gRPC",
+  "author": "Alexander parco flores",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlexParco/nestprobe.git"
+  },
+  "homepage": "https://github.com/AlexParco/nestprobe#readme",
+  "bugs": {
+    "url": "https://github.com/AlexParco/nestprobe/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "lint": "eslint src/",
+    "clean": "rm -rf dist dist-example",
+    "prepublishOnly": "npm run clean && npm run build && npm test",
+    "example:build": "tsc -p example/tsconfig.json",
+    "example": "npm run example:build && node dist-example/example/main.js"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@nestjs/microservices": "^10.0.0 || ^11.0.0",
+    "reflect-metadata": "^0.1.12 || ^0.2.0",
+    "rxjs": "^7.0.0",
+    "@grpc/grpc-js": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@grpc/grpc-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.0",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/microservices": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^22.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "jest": "^29.7.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "nestjs",
+    "microservices",
+    "grpc",
+    "tcp",
+    "swagger",
+    "explorer",
+    "documentation",
+    "testing"
+  ]
+}

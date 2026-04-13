@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc FindStock (FindStockRequest) returns (FindStockResponse);
+  rpc UpdateStock (UpdateStockRequest) returns (UpdateStockResponse);
+  rpc WatchStock (FindStockRequest) returns (stream FindStockResponse);
+}
+
+message FindStockRequest {
+  string product_id = 1;
+  string warehouse_id = 2;
+  string company_id = 3;
+}
+
+message FindStockResponse {
+  string product_id = 1;
+  string warehouse_id = 2;
+  double quantity = 3;
+  double unit_cost = 4;
+}
+
+message UpdateStockRequest {
+  string product_id = 1;
+  string warehouse_id = 2;
+  double quantity = 3;
+  string company_id = 4;
+}
+
+message UpdateStockResponse {
+  bool success = 1;
+  double new_quantity = 2;
+}
